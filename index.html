@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroNexus Wellness – Nourish Body, Mind & Soul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage: #6B7C4E;
+  --sage-light: #8fa066;
+  --cream: #F8F3E8;
+  --earth: #C4935A;
+  --earth-dark: #9a6f3a;
+  --forest: #2D4A1E;
+  --linen: #EDE8DC;
+  --charcoal: #2C2C2C;
+  --gold: #D4A843;
+  --blush: #E8C5A0;
+  --white: #FEFEFE;
+  --text: #3a3228;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  background: rgba(248,243,232,0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(107,124,78,0.15);
+  padding: 0 5%; height: 72px; display: flex; align-items: center; justify-content: space-between;
+}
+.logo-wrap { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo-icon {
+  width:46px; height:46px;
+  background: linear-gradient(135deg, var(--forest), var(--sage));
+  border-radius: 50%; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.logo-icon::before {
+  content:''; position:absolute;
+  width:22px; height:22px; border:2.5px solid rgba(255,255,255,0.8);
+  border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.logo-icon::after {
+  content:''; position:absolute;
+  width:1.5px; height:26px; background:rgba(255,255,255,0.7);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.logo-text { font-family:'Cormorant Garamond',serif; }
+.logo-text span:first-child { display:block; font-size:1.2rem; font-weight:600; color:var(--forest); letter-spacing:0.06em; }
+.logo-text span:last-child { display:block; font-size:0.65rem; font-weight:400; color:var(--sage); letter-spacing:0.18em; text-transform:uppercase; }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a { font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--charcoal); text-decoration:none; font-weight:500; transition:color .25s; }
+.nav-links a:hover { color:var(--sage); }
+.nav-actions { display:flex; gap:14px; align-items:center; }
+.btn { padding:10px 22px; border-radius:100px; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:500; cursor:pointer; transition:.25s; border:none; font-family:'Jost',sans-serif; }
+.btn-outline { background:transparent; border:1.5px solid var(--sage); color:var(--sage); }
+.btn-outline:hover { background:var(--sage); color:#fff; }
+.btn-fill { background:var(--forest); color:#fff; }
+.btn-fill:hover { background:var(--sage); }
+.cart-btn { position:relative; background:none; border:none; cursor:pointer; font-size:1.2rem; }
+.cart-badge { position:absolute; top:-6px; right:-8px; background:var(--earth); color:#fff; font-size:0.6rem; width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display:flex; align-items:center;
+  background: linear-gradient(160deg, var(--forest) 0%, #1a3012 40%, var(--sage) 100%);
+  position:relative; overflow:hidden; padding-top:72px;
+}
+.hero-bg-pattern {
+  position:absolute; inset:0; opacity:0.04;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hero-orb {
+  position:absolute; border-radius:50%;
+  background: radial-gradient(circle, rgba(212,168,67,0.18), transparent 70%);
+}
+.hero-orb-1 { width:600px; height:600px; top:-200px; right:-100px; }
+.hero-orb-2 { width:400px; height:400px; bottom:-100px; left:-50px; }
+.hero-content { position:relative; z-index:2; max-width:1200px; margin:0 auto; padding:0 5%; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; width:100%; }
+.hero-eyebrow { font-size:0.72rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--gold); }
+.hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,6vw,5.5rem); line-height:1.05; color:#fff; font-weight:300; margin-bottom:28px; }
+.hero h1 em { font-style:italic; color:var(--gold); }
+.hero-verse { border-left:2px solid rgba(212,168,67,0.5); padding-left:20px; margin-bottom:36px; }
+.hero-verse p { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:rgba(255,255,255,0.75); font-style:italic; line-height:1.7; }
+.hero-verse cite { font-size:0.75rem; color:var(--gold); letter-spacing:0.12em; font-style:normal; }
+.hero-ctas { display:flex; gap:16px; flex-wrap:wrap; }
+.hero-cta-primary { background:var(--gold); color:var(--forest); padding:14px 32px; border-radius:100px; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; text-decoration:none; transition:.25s; }
+.hero-cta-primary:hover { background:#e8c044; transform:translateY(-2px); }
+.hero-cta-secondary { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:14px 32px; border-radius:100px; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:.25s; }
+.hero-cta-secondary:hover { background:rgba(255,255,255,0.2); }
+.hero-visual { display:flex; flex-direction:column; gap:16px; }
+.hero-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.hero-card { background:rgba(255,255,255,0.08); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:22px 18px; transition:.3s; }
+.hero-card:hover { background:rgba(255,255,255,0.13); transform:translateY(-4px); }
+.hero-card-icon { font-size:1.8rem; margin-bottom:10px; }
+.hero-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:#fff; margin-bottom:6px; }
+.hero-card p { font-size:0.78rem; color:rgba(255,255,255,0.6); line-height:1.6; }
+
+/* ── SECTION HEADERS ── */
+.section { padding:100px 5%; max-width:1400px; margin:0 auto; }
+.section-label { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--sage); font-weight:500; margin-bottom:16px; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,4vw,3.5rem); font-weight:300; color:var(--forest); line-height:1.15; margin-bottom:16px; }
+.section-sub { font-size:0.95rem; color:#6b6256; line-height:1.8; max-width:600px; }
+.divider { width:48px; height:2px; background:var(--gold); margin:24px 0; }
+
+/* ── PILLARS ── */
+.pillars-section { background:var(--forest); padding:100px 5%; }
+.pillars-inner { max-width:1400px; margin:0 auto; }
+.pillars-section .section-title { color:#fff; }
+.pillars-section .section-label { color:var(--gold); }
+.pillars-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:60px; }
+.pillar { background:rgba(255,255,255,0.04); padding:48px 40px; position:relative; overflow:hidden; transition:.3s; cursor:default; }
+.pillar:hover { background:rgba(255,255,255,0.08); }
+.pillar::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--gold), var(--earth)); transform:scaleX(0); transform-origin:left; transition:.4s; }
+.pillar:hover::before { transform:scaleX(1); }
+.pillar-num { font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; color:rgba(255,255,255,0.05); position:absolute; top:20px; right:30px; line-height:1; }
+.pillar-icon { font-size:2.2rem; margin-bottom:20px; }
+.pillar h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:#fff; margin-bottom:14px; font-weight:400; }
+.pillar p { font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.8; }
+.pillar-verse { margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.9rem; color:var(--gold); opacity:0.8; }
+
+/* ── PRODUCTS ── */
+.products-section { padding:100px 5%; background:var(--linen); }
+.products-inner { max-width:1400px; margin:0 auto; }
+.product-categories { display:flex; gap:12px; flex-wrap:wrap; margin:40px 0 50px; }
+.cat-btn { padding:9px 22px; border-radius:100px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; transition:.25s; border:1.5px solid rgba(107,124,78,0.3); background:transparent; color:var(--charcoal); font-family:'Jost',sans-serif; font-weight:500; }
+.cat-btn.active, .cat-btn:hover { background:var(--sage); border-color:var(--sage); color:#fff; }
+.products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:28px; }
+.product-card { background:#fff; border-radius:20px; overflow:hidden; transition:.3s; position:relative; }
+.product-card:hover { transform:translateY(-6px); box-shadow:0 24px 48px rgba(0,0,0,0.1); }
+.product-img { height:230px; object-fit:cover; width:100%; display:block; }
+.product-img-placeholder { height:230px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; }
+.product-badge { position:absolute; top:16px; left:16px; background:var(--gold); color:var(--forest); font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; padding:5px 12px; border-radius:100px; font-weight:600; }
+.product-body { padding:22px; }
+.product-category { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--sage); font-weight:500; margin-bottom:8px; }
+.product-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--forest); margin-bottom:8px; font-weight:600; }
+.product-desc { font-size:0.8rem; color:#7a7065; line-height:1.65; margin-bottom:16px; }
+.product-footer { display:flex; align-items:center; justify-content:space-between; }
+.product-price { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--earth); font-weight:600; }
+.add-cart { background:var(--forest); color:#fff; border:none; padding:9px 20px; border-radius:100px; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; transition:.25s; font-family:'Jost',sans-serif; }
+.add-cart:hover { background:var(--sage); }
+.product-benefits { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.benefit-tag { background:rgba(107,124,78,0.1); color:var(--sage); font-size:0.65rem; padding:3px 10px; border-radius:100px; letter-spacing:0.06em; font-weight:500; }
+
+/* ── BLOG ── */
+.blog-section { padding:100px 5%; }
+.blog-inner { max-width:1400px; margin:0 auto; }
+.blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:60px; }
+.blog-card { background:#fff; border-radius:20px; overflow:hidden; transition:.3s; text-decoration:none; color:inherit; display:block; }
+.blog-card:hover { transform:translateY(-5px); box-shadow:0 20px 40px rgba(0,0,0,0.08); }
+.blog-card-img { height:220px; object-fit:cover; width:100%; }
+.blog-card-img-placeholder { height:220px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+.blog-card-body { padding:28px; }
+.blog-tag { display:inline-block; background:rgba(107,124,78,0.12); color:var(--sage); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; padding:5px 13px; border-radius:100px; margin-bottom:14px; }
+.blog-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--forest); line-height:1.3; margin-bottom:12px; }
+.blog-card p { font-size:0.82rem; color:#7a7065; line-height:1.7; margin-bottom:16px; }
+.blog-meta { display:flex; align-items:center; justify-content:space-between; font-size:0.72rem; color:#aaa; }
+.read-more { color:var(--sage); font-weight:600; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; }
+
+/* ── EVENTS ── */
+.events-section { background: linear-gradient(135deg, var(--forest) 0%, #1e3d10 100%); padding:100px 5%; }
+.events-inner { max-width:1400px; margin:0 auto; }
+.events-section .section-title { color:#fff; }
+.events-section .section-label { color:var(--gold); }
+.events-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+.event-card { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:36px 30px; transition:.3s; cursor:pointer; }
+.event-card:hover { background:rgba(255,255,255,0.12); transform:translateY(-4px); }
+.event-date-badge { display:inline-flex; flex-direction:column; align-items:center; background:var(--gold); color:var(--forest); border-radius:12px; padding:10px 18px; margin-bottom:22px; }
+.event-date-badge span:first-child { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; line-height:1; }
+.event-date-badge span:last-child { font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; }
+.event-type { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.event-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#fff; margin-bottom:12px; }
+.event-card p { font-size:0.82rem; color:rgba(255,255,255,0.6); line-height:1.7; margin-bottom:20px; }
+.event-details { display:flex; flex-direction:column; gap:6px; margin-bottom:24px; }
+.event-detail { display:flex; align-items:center; gap:8px; font-size:0.78rem; color:rgba(255,255,255,0.5); }
+.event-detail span:first-child { font-size:1rem; }
+.event-register { background:transparent; border:1.5px solid rgba(212,168,67,0.5); color:var(--gold); padding:10px 24px; border-radius:100px; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:.25s; font-family:'Jost',sans-serif; }
+.event-register:hover { background:var(--gold); color:var(--forest); }
+
+/* ── SCIENCE + FAITH BANNER ── */
+.faith-science { padding:100px 5%; background:var(--cream); }
+.faith-science-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.faith-col h2 { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; color:var(--forest); line-height:1.2; margin-bottom:24px; }
+.faith-col h2 em { font-style:italic; color:var(--earth); }
+.faith-col p { font-size:0.9rem; color:#6b6256; line-height:1.9; margin-bottom:20px; }
+.faith-stats { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px; }
+.faith-stat { padding:24px; background:#fff; border-radius:16px; border-left:3px solid var(--gold); }
+.faith-stat .num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:var(--forest); font-weight:600; line-height:1; margin-bottom:6px; }
+.faith-stat .label { font-size:0.78rem; color:#7a7065; letter-spacing:0.06em; }
+.verses-stack { display:flex; flex-direction:column; gap:20px; }
+.verse-card { background:#fff; border-radius:16px; padding:28px; border-left:3px solid var(--sage); transition:.3s; }
+.verse-card:hover { transform:translateX(6px); box-shadow:0 10px 30px rgba(0,0,0,0.06); }
+.verse-card blockquote { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:var(--forest); line-height:1.7; margin-bottom:10px; }
+.verse-card cite { font-size:0.72rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; }
+.verse-card .science-link { margin-top:10px; font-size:0.78rem; color:var(--sage); line-height:1.6; }
+
+/* ── GUT-BRAIN ── */
+.gut-brain { background:var(--linen); padding:100px 5%; }
+.gut-brain-inner { max-width:1400px; margin:0 auto; }
+.gut-brain-diagram { display:grid; grid-template-columns:1fr auto 1fr; gap:40px; align-items:center; margin-top:60px; }
+.gut-brain-side { background:#fff; border-radius:20px; padding:40px; }
+.gut-brain-side h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--forest); margin-bottom:20px; }
+.gut-brain-side ul { list-style:none; display:flex; flex-direction:column; gap:14px; }
+.gut-brain-side li { display:flex; gap:12px; align-items:flex-start; font-size:0.85rem; color:#6b6256; line-height:1.6; }
+.gut-brain-side li::before { content:'◆'; color:var(--sage); font-size:0.6rem; margin-top:5px; flex-shrink:0; }
+.gut-brain-center { display:flex; flex-direction:column; align-items:center; gap:16px; }
+.axis-line { width:3px; height:120px; background:linear-gradient(to bottom, var(--sage), var(--gold), var(--earth)); border-radius:2px; }
+.axis-label { font-family:'Cormorant Garamond',serif; font-size:0.85rem; font-style:italic; color:var(--sage); text-align:center; letter-spacing:0.08em; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { padding:100px 5%; background:var(--cream); }
+.testimonials-inner { max-width:1400px; margin:0 auto; }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:60px; }
+.testimonial-card { background:#fff; border-radius:20px; padding:36px; transition:.3s; }
+.testimonial-card:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(0,0,0,0.08); }
+.stars { color:var(--gold); font-size:1rem; margin-bottom:16px; letter-spacing:2px; }
+.testimonial-card blockquote { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; color:var(--forest); line-height:1.8; margin-bottom:24px; }
+.testimonial-author { display:flex; align-items:center; gap:14px; }
+.author-avatar { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--sage),var(--forest)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.1rem; }
+.author-info .name { font-weight:600; font-size:0.88rem; color:var(--charcoal); }
+.author-info .role { font-size:0.75rem; color:#9a9082; }
+
+/* ── NEWSLETTER ── */
+.newsletter { background: var(--forest); padding:80px 5%; text-align:center; }
+.newsletter h2 { font-family:'Cormorant Garamond',serif; font-size:2.8rem; color:#fff; font-weight:300; margin-bottom:14px; }
+.newsletter p { color:rgba(255,255,255,0.65); font-size:0.92rem; margin-bottom:36px; max-width:500px; margin-left:auto; margin-right:auto; }
+.newsletter-form { display:flex; gap:12px; max-width:480px; margin:0 auto; }
+.newsletter-input { flex:1; padding:14px 24px; border-radius:100px; border:none; background:rgba(255,255,255,0.1); color:#fff; font-family:'Jost',sans-serif; font-size:0.88rem; outline:none; border:1.5px solid rgba(255,255,255,0.2); }
+.newsletter-input::placeholder { color:rgba(255,255,255,0.4); }
+.newsletter-submit { background:var(--gold); color:var(--forest); padding:14px 28px; border-radius:100px; border:none; font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition:.25s; white-space:nowrap; }
+.newsletter-submit:hover { background:#e8c044; }
+
+/* ── SOCIAL ── */
+.social-section { padding:80px 5%; background:var(--linen); }
+.social-inner { max-width:1200px; margin:0 auto; text-align:center; }
+.social-links { display:flex; justify-content:center; gap:20px; margin-top:40px; flex-wrap:wrap; }
+.social-link { display:flex; align-items:center; gap:10px; padding:14px 28px; border-radius:100px; text-decoration:none; font-size:0.82rem; font-weight:500; letter-spacing:0.06em; transition:.25s; }
+.social-link:hover { transform:translateY(-3px); }
+.social-ig { background:#E1306C; color:#fff; }
+.social-fb { background:#1877F2; color:#fff; }
+.social-yt { background:#FF0000; color:#fff; }
+.social-tk { background:#000; color:#fff; }
+.social-tw { background:#1DA1F2; color:#fff; }
+.social-wa { background:#25D366; color:#fff; }
+
+/* ── FOOTER ── */
+footer { background:#1a1a1a; color:#fff; padding:70px 5% 30px; }
+.footer-inner { max-width:1400px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+.footer-brand p { font-size:0.83rem; color:rgba(255,255,255,0.5); line-height:1.8; margin-top:16px; max-width:280px; }
+.footer-col h4 { font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-bottom:20px; color:#fff; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul li a { font-size:0.82rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:.2s; }
+.footer-col ul li a:hover { color:var(--gold); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.footer-bottom p { font-size:0.78rem; color:rgba(255,255,255,0.3); }
+
+/* ── CART MODAL ── */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:2000; display:none; backdrop-filter:blur(4px); }
+.modal-overlay.open { display:flex; align-items:center; justify-content:center; }
+.modal-box { background:#fff; border-radius:24px; padding:40px; width:90%; max-width:560px; max-height:80vh; overflow-y:auto; position:relative; }
+.modal-close { position:absolute; top:20px; right:20px; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#888; }
+.modal-title { font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--forest); margin-bottom:24px; }
+.cart-items { display:flex; flex-direction:column; gap:16px; margin-bottom:24px; }
+.cart-item { display:flex; align-items:center; gap:16px; padding:16px; background:var(--linen); border-radius:12px; }
+.cart-item-icon { font-size:2rem; }
+.cart-item-info { flex:1; }
+.cart-item-name { font-weight:600; font-size:0.88rem; color:var(--charcoal); }
+.cart-item-price { font-size:0.82rem; color:var(--sage); }
+.cart-total { display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-top:2px solid var(--linen); margin-bottom:24px; }
+.cart-total-label { font-weight:600; color:var(--charcoal); }
+.cart-total-amount { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--earth); }
+.payment-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+.pay-btn { padding:14px; border-radius:12px; border:2px solid; cursor:pointer; font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; letter-spacing:0.06em; transition:.25s; }
+.pay-card { border-color:var(--forest); color:var(--forest); background:transparent; }
+.pay-card:hover { background:var(--forest); color:#fff; }
+.pay-mpesa { border-color:#00A651; color:#00A651; background:transparent; }
+.pay-mpesa:hover { background:#00A651; color:#fff; }
+
+/* ── ADMIN STYLES ── */
+.admin-section { display:none; }
+.admin-link { position:fixed; bottom:24px; right:24px; background:var(--forest); color:#fff; padding:12px 20px; border-radius:100px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; z-index:999; border:none; font-family:'Jost',sans-serif; box-shadow:0 8px 24px rgba(0,0,0,0.2); transition:.25s; }
+.admin-link:hover { background:var(--sage); }
+
+/* ── RESPONSIVE ── */
+@media (max-width:1024px) {
+  .hero-content { grid-template-columns:1fr; gap:40px; }
+  .hero-visual { display:none; }
+  .pillars-grid { grid-template-columns:1fr; }
+  .blog-grid, .testimonials-grid, .events-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr 1fr; gap:40px; }
+  .gut-brain-diagram { grid-template-columns:1fr; }
+  .gut-brain-center { flex-direction:row; }
+  .axis-line { width:120px; height:3px; }
+  .faith-science-inner { grid-template-columns:1fr; }
+}
+@media (max-width:768px) {
+  .nav-links { display:none; }
+  .products-grid { grid-template-columns:1fr 1fr; }
+  .footer-inner { grid-template-columns:1fr; }
+  .newsletter-form { flex-direction:column; }
+  .faith-stats { grid-template-columns:1fr; }
+}
+@media (max-width:480px) {
+  .products-grid { grid-template-columns:1fr; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp .7s ease forwards; }
+.fade-up-2 { animation: fadeUp .7s .15s ease forwards; opacity:0; }
+.fade-up-3 { animation: fadeUp .7s .3s ease forwards; opacity:0; }
+.fade-up-4 { animation: fadeUp .7s .45s ease forwards; opacity:0; }
+
+/* ── CHECKOUT FLOW ── */
+.checkout-step { display:none; }
+.checkout-step.active { display:block; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; color:#7a7065; margin-bottom:6px; }
+.form-group input, .form-group select { width:100%; padding:12px 16px; border:1.5px solid #e0d8cc; border-radius:10px; font-family:'Jost',sans-serif; font-size:0.88rem; outline:none; transition:.2s; }
+.form-group input:focus, .form-group select:focus { border-color:var(--sage); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo-wrap" href="#home">
+    <div class="logo-icon"></div>
+    <div class="logo-text">
+      <span>NeuroNexus</span>
+      <span>Wellness</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" onclick="smoothNav(event,'home')">Home</a></li>
+    <li><a href="#shop" onclick="smoothNav(event,'shop')">Shop</a></li>
+    <li><a href="#journal" onclick="smoothNav(event,'journal')">Journal</a></li>
+    <li><a href="#events" onclick="smoothNav(event,'events')">Events</a></li>
+    <li><a href="#about" onclick="smoothNav(event,'about')">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">🛒<span class="cart-badge" id="cartCount">0</span></button>
+    <button class="btn btn-fill" onclick="showLogin()">Sign In</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow fade-up">Biblical Wisdom · Modern Science</div>
+      <h1 class="fade-up-2">Nourish Your<br><em>Temple</em><br>Inside & Out</h1>
+      <div class="hero-verse fade-up-3">
+        <p>"Do you not know that your bodies are temples of the Holy Spirit... Therefore honor God with your bodies."</p>
+        <cite>— 1 Corinthians 6:19–20</cite>
+      </div>
+      <div class="hero-ctas fade-up-4">
+        <a href="#shop" class="hero-cta-primary">Shop the Collection</a>
+        <a href="#journal" class="hero-cta-secondary">Explore the Journal</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="hero-card-icon">🧠</div>
+          <h3>Brain Health</h3>
+          <p>Nourish your mind with science-backed nutrients and ancient wisdom</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🌿</div>
+          <h3>Gut Balance</h3>
+          <p>A healthy gut is the root of a healthy body and mind</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">✨</div>
+          <h3>Body Care</h3>
+          <p>Clean ingredients aligned with nature's original design</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">📖</div>
+          <h3>Biblical Living</h3>
+          <p>Wellness rooted in scripture and confirmed by science</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE PILLARS -->
+<section class="pillars-section">
+  <div class="pillars-inner">
+    <div class="section-label">Our Foundation</div>
+    <h2 class="section-title" style="color:#fff">The Three Pillars of<br><em style="color:var(--gold)">Temple Wellness</em></h2>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon">🧬</div>
+        <h3>Gut–Brain Axis</h3>
+        <p>Modern neuroscience confirms what ancient wisdom always knew: your gut and brain are inseparably connected. The gut-brain axis governs mood, cognition, and immunity through billions of neurons and the microbiome.</p>
+        <div class="pillar-verse">"Pleasant words are a honeycomb, sweet to the soul and healing to the bones." — Prov 16:24</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon">🌿</div>
+        <h3>Clean Nourishment</h3>
+        <p>The Bible's dietary guidance — whole foods, herbs, seeds, and clean eating — aligns remarkably with cutting-edge nutrition science. We source ingredients that honor both scripture and cellular biology.</p>
+        <div class="pillar-verse">"I have given you every seed-bearing plant... They will be yours for food." — Genesis 1:29</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon">🫀</div>
+        <h3>Whole-Person Healing</h3>
+        <p>True wellness integrates body, soul, and spirit. We bridge the gap between faith and science to offer a complete approach to human flourishing — from what you eat to how you care for your skin.</p>
+        <div class="pillar-verse">"Dear friend, I pray that you may enjoy good health and that all may go well with you." — 3 John 1:2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="shop">
+  <div class="products-inner">
+    <div class="section-label">The Wellness Store</div>
+    <h2 class="section-title">Nourish Your Temple</h2>
+    <p class="section-sub">Every product is carefully selected for its alignment with clean, biblical nutrition principles and confirmed by nutritional science.</p>
+    <div class="divider"></div>
+    <div class="product-categories">
+      <button class="cat-btn active" onclick="filterProducts('all',this)">All Products</button>
+      <button class="cat-btn" onclick="filterProducts('juice',this)">Cold-Press Juices</button>
+      <button class="cat-btn" onclick="filterProducts('soda',this)">Prebiotic Sodas</button>
+      <button class="cat-btn" onclick="filterProducts('tea',this)">Herbal Teas</button>
+      <button class="cat-btn" onclick="filterProducts('snack',this)">GF Snacks</button>
+      <button class="cat-btn" onclick="filterProducts('seeds',this)">Seeds & Nuts</button>
+      <button class="cat-btn" onclick="filterProducts('bodycare',this)">Body Care</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GUT-BRAIN SECTION -->
+<section class="gut-brain" id="about">
+  <div class="gut-brain-inner">
+    <div class="section-label">Science + Scripture</div>
+    <h2 class="section-title">A Healthy Gut.<br>A Healthy Brain.</h2>
+    <p class="section-sub">The gut-brain axis is a bidirectional communication network. What you eat shapes your microbiome, which shapes your mind.</p>
+    <div class="divider"></div>
+    <div class="gut-brain-diagram">
+      <div class="gut-brain-side">
+        <h3>🧠 The Brain</h3>
+        <ul>
+          <li>95% of serotonin is produced in the gut — not the brain</li>
+          <li>The vagus nerve carries signals directly from gut to brain</li>
+          <li>Gut bacteria produce neurotransmitters affecting mood & cognition</li>
+          <li>Inflammation from poor gut health can cause "brain fog"</li>
+          <li>Biblical rest & fasting improve neuroplasticity</li>
+        </ul>
+      </div>
+      <div class="gut-brain-center">
+        <div class="axis-label">Gut–Brain Axis</div>
+        <div class="axis-line"></div>
+        <div class="axis-label">Bidirectional</div>
+      </div>
+      <div class="gut-brain-side">
+        <h3>🫀 The Gut</h3>
+        <ul>
+          <li>The gut houses 70–80% of the immune system</li>
+          <li>Over 100 trillion bacteria live in your microbiome</li>
+          <li>Fermented foods mentioned in scripture nourish the gut lining</li>
+          <li>Seeds, nuts & whole grains feed beneficial gut bacteria</li>
+          <li>Herbal teas have anti-inflammatory gut-healing properties</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAITH + SCIENCE -->
+<section class="faith-science">
+  <div class="faith-science-inner">
+    <div class="faith-col">
+      <div class="section-label">Biblical + Scientific</div>
+      <h2>Where <em>Ancient Wisdom</em> Meets Modern Discovery</h2>
+      <p>For centuries, biblical dietary laws were considered merely religious guidelines. Today, nutritional science confirms that these principles — clean eating, fasting, herbs, seeds, and whole foods — are foundational to optimal human health.</p>
+      <p>NeuroNexus Wellness exists at this beautiful intersection. We believe that the original design of the human body is perfect, and that returning to nature's blueprint — as outlined in scripture — is the path to true healing.</p>
+      <div class="faith-stats">
+        <div class="faith-stat"><div class="num">500+</div><div class="label">Scientifically-backed ingredients</div></div>
+        <div class="faith-stat"><div class="num">3,000+</div><div class="label">Years of biblical nutrition wisdom</div></div>
+        <div class="faith-stat"><div class="num">100%</div><div class="label">Natural & clean products</div></div>
+        <div class="faith-stat"><div class="num">12+</div><div class="label">Functional wellness categories</div></div>
+      </div>
+    </div>
+    <div class="verses-stack">
+      <div class="verse-card">
+        <blockquote>"He makes grass grow for the cattle, and plants for people to cultivate — bringing forth food from the earth."</blockquote>
+        <cite>— Psalm 104:14</cite>
+        <p class="science-link">🔬 Plant-based phytonutrients are now confirmed to reduce inflammation, lower disease risk, and support the microbiome.</p>
+      </div>
+      <div class="verse-card">
+        <blockquote>"The leaves of the tree are for the healing of the nations."</blockquote>
+        <cite>— Revelation 22:2</cite>
+        <p class="science-link">🔬 Herbal medicine is validated by thousands of peer-reviewed studies for anti-inflammatory, adaptogenic, and antimicrobial properties.</p>
+      </div>
+      <div class="verse-card">
+        <blockquote>"Wine that gladdens human hearts, oil to make their faces shine, and bread that sustains their hearts."</blockquote>
+        <cite>— Psalm 104:15</cite>
+        <p class="science-link">🔬 Olive oil's polyphenols are clinically linked to reduced cardiovascular disease and improved cognitive function.</p>
+      </div>
+      <div class="verse-card">
+        <blockquote>"Daniel resolved not to defile himself with the royal food and wine... At the end of ten days they looked healthier."</blockquote>
+        <cite>— Daniel 1:8,15</cite>
+        <p class="science-link">🔬 Plant-forward, low-processed diets are consistently associated with better metabolic health markers in clinical trials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELLNESS JOURNAL -->
+<section class="blog-section" id="journal">
+  <div class="blog-inner">
+    <div class="section-label">The Wellness Journal</div>
+    <h2 class="section-title">Educating Mind, Gut<br>& Brain Health</h2>
+    <p class="section-sub">Science-backed insights, practical tips, and holistic wellness strategies rooted in biblical wisdom.</p>
+    <div class="divider"></div>
+    <div class="blog-grid" id="blogGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-section" id="events">
+  <div class="events-inner">
+    <div class="section-label">Community & Learning</div>
+    <h2 class="section-title">Upcoming Events</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6)">Join our community for workshops, retreats, and educational gatherings rooted in wholesome living.</p>
+    <div class="divider" style="background:var(--gold)"></div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-date-badge"><span>14</span><span>Apr</span></div>
+        <div class="event-type">Workshop</div>
+        <h3>Gut-Brain Reset: A Biblical Detox</h3>
+        <p>A one-day guided detox workshop combining fasting principles from scripture with modern nutritional protocols to reset your microbiome.</p>
+        <div class="event-details">
+          <div class="event-detail"><span>📍</span> Nairobi, Kenya (Hybrid)</div>
+          <div class="event-detail"><span>🕘</span> 9:00 AM – 5:00 PM</div>
+          <div class="event-detail"><span>👥</span> Limited to 30 participants</div>
+        </div>
+        <button class="event-register" onclick="openEvent('Gut-Brain Reset: A Biblical Detox','April 14, 2026','Workshop','Nairobi, Kenya (Hybrid)','KSh 2,500')">Register Now</button>
+      </div>
+      <div class="event-card">
+        <div class="event-date-badge"><span>21</span><span>Apr</span></div>
+        <div class="event-type">Online Webinar</div>
+        <h3>Healing Herbs of the Bible: Science Speaks</h3>
+        <p>Explore the 20+ medicinal herbs mentioned in the Bible and discover what modern phytotherapy research reveals about their healing power.</p>
+        <div class="event-details">
+          <div class="event-detail"><span>🌐</span> Online via Zoom</div>
+          <div class="event-detail"><span>🕘</span> 7:00 PM – 9:00 PM EAT</div>
+          <div class="event-detail"><span>👥</span> Open Registration</div>
+        </div>
+        <button class="event-register" onclick="openEvent('Healing Herbs of the Bible: Science Speaks','April 21, 2026','Online Webinar','Zoom (Link sent on registration)','KSh 800')">Register Now</button>
+      </div>
+      <div class="event-card">
+        <div class="event-date-badge"><span>03</span><span>May</span></div>
+        <div class="event-type">Wellness Retreat</div>
+        <h3>Temple Renewal Weekend Retreat</h3>
+        <p>A transformative 2-day retreat exploring whole-person wellness — body, mind, and spirit — through nutrition, movement, prayer, and community.</p>
+        <div class="event-details">
+          <div class="event-detail"><span>📍</span> Ngong Hills Retreat Centre</div>
+          <div class="event-detail"><span>🗓️</span> May 3–4, 2026</div>
+          <div class="event-detail"><span>👥</span> Limited to 20 spots</div>
+        </div>
+        <button class="event-register" onclick="openEvent('Temple Renewal Weekend Retreat','May 3–4, 2026','Wellness Retreat','Ngong Hills Retreat Centre','KSh 12,000')">Register Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">Lives Transformed</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"NeuroNexus changed how I understand my body. I've lost 12kg, my gut issues are gone, and I feel spiritually aligned in my wellness journey for the first time."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">🙏</div><div class="author-info"><div class="name">Grace Wanjiku</div><div class="role">Nairobi, Kenya</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The prebiotic sodas and herbal teas are incredible. My brain fog lifted within 3 weeks. I now understand the gut-brain connection and it's life-changing."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">💚</div><div class="author-info"><div class="name">David Mwangi</div><div class="role">Wellness Coach</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I love that this brand respects both science and scripture. The blog has taught me more about my health than years of conventional medicine ever did."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">🌿</div><div class="author-info"><div class="name">Pastor Ruth Kamau</div><div class="role">Faith & Wellness Leader</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Join the Wellness Community</h2>
+  <p>Receive weekly biblical wellness insights, new product announcements, and exclusive member-only content.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address">
+    <button class="newsletter-submit">Subscribe</button>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social-section">
+  <div class="social-inner">
+    <div class="section-label">Follow Our Journey</div>
+    <h2 class="section-title">Connect With Us</h2>
+    <div class="social-links">
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link social-ig">📸 Instagram</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link social-fb">👍 Facebook</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link social-yt">▶️ YouTube</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link social-tk">🎵 TikTok</a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link social-tw">🐦 Twitter/X</a>
+      <a href="https://wa.me/254700000000" target="_blank" rel="noopener" class="social-link social-wa">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-wrap" style="margin-bottom:0">
+        <div class="logo-icon" style="background:linear-gradient(135deg,#6B7C4E,#2D4A1E)"></div>
+        <div class="logo-text"><span style="color:#fff">NeuroNexus</span><span style="color:#D4A843">Wellness</span></div>
+      </div>
+      <p style="margin-top:16px">Honoring the original design of the human body through biblical wisdom and modern science. Nourishing body, mind, and soul.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop" onclick="filterProducts('juice',{classList:{remove:function(){},add:function(){}}});return false">Cold-Press Juices</a></li>
+        <li><a href="#shop" onclick="filterProducts('soda',{classList:{remove:function(){},add:function(){}}});return false">Prebiotic Sodas</a></li>
+        <li><a href="#shop" onclick="filterProducts('tea',{classList:{remove:function(){},add:function(){}}});return false">Herbal Teas</a></li>
+        <li><a href="#shop" onclick="filterProducts('snack',{classList:{remove:function(){},add:function(){}}});return false">GF Snacks</a></li>
+        <li><a href="#shop" onclick="filterProducts('seeds',{classList:{remove:function(){},add:function(){}}});return false">Seeds & Nuts</a></li>
+        <li><a href="#shop" onclick="filterProducts('bodycare',{classList:{remove:function(){},add:function(){}}});return false">Body Care</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#journal">Wellness Journal</a></li>
+        <li><a href="#about">Gut-Brain Health</a></li>
+        <li><a href="#about">Biblical Nutrition</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#" onclick="showLogin();return false">My Account</a></li>
+        <li><a href="#" onclick="openCart();return false">Track Order</a></li>
+        <li><a href="mailto:info@neuronexuswellness.com">Contact Us</a></li>
+        <li><a href="#" onclick="openAdmin();return false">Admin Login</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 NeuroNexus Wellness. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service · Shipping Policy</p>
+  </div>
+</footer>
+
+<!-- ADMIN BUTTON -->
+<button class="admin-link" onclick="openAdmin()">⚙️ Admin</button>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeCart()">×</button>
+    <div class="modal-title">Your Cart 🛒</div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">KSh 0</span>
+    </div>
+    <div id="checkoutFlow">
+      <div class="checkout-step active" id="step1">
+        <div class="payment-options">
+          <button class="pay-btn pay-card" onclick="startCheckout('card')">💳 Pay by Card</button>
+          <button class="pay-btn pay-mpesa" onclick="startCheckout('mpesa')">📱 Pay via M-Pesa</button>
+        </div>
+      </div>
+      <div class="checkout-step" id="step2card">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--forest);margin-bottom:20px">Card Details</h3>
+        <div class="form-group"><label>Cardholder Name</label><input type="text" placeholder="John Doe"></div>
+        <div class="form-group"><label>Card Number</label><input type="text" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3"></div>
+        </div>
+        <div class="form-group"><label>Email for Receipt</label><input type="email" placeholder="you@email.com"></div>
+        <button class="btn btn-fill" style="width:100%;padding:14px;border-radius:100px;font-size:0.85rem;letter-spacing:0.1em" onclick="placeOrder()">Complete Order</button>
+        <button onclick="backToCart()" style="background:none;border:none;color:var(--sage);cursor:pointer;margin-top:12px;width:100%;text-align:center;font-size:0.8rem">← Back</button>
+      </div>
+      <div class="checkout-step" id="step2mpesa">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--forest);margin-bottom:20px">M-Pesa Payment</h3>
+        <div style="background:#e8f8ee;border:1px solid #00A651;border-radius:12px;padding:20px;margin-bottom:20px;text-align:center">
+          <div style="font-size:2rem;margin-bottom:8px">📱</div>
+          <div style="font-weight:600;color:#00A651;margin-bottom:4px">Paybill: 522533</div>
+          <div style="font-size:0.85rem;color:#555">Account: NEURONEXUS</div>
+        </div>
+        <div class="form-group"><label>M-Pesa Phone Number</label><input type="tel" placeholder="0700 000 000"></div>
+        <div class="form-group"><label>M-Pesa Transaction Code</label><input type="text" placeholder="e.g. QGH7T3NPXK" style="text-transform:uppercase"></div>
+        <button class="btn btn-fill" style="width:100%;padding:14px;border-radius:100px;background:#00A651;font-size:0.85rem;letter-spacing:0.1em" onclick="placeOrder()">Confirm Payment</button>
+        <button onclick="backToCart()" style="background:none;border:none;color:var(--sage);cursor:pointer;margin-top:12px;width:100%;text-align:center;font-size:0.8rem">← Back</button>
+      </div>
+      <div class="checkout-step" id="stepSuccess">
+        <div style="text-align:center;padding:20px">
+          <div style="font-size:4rem;margin-bottom:16px">🎉</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--forest);margin-bottom:12px">Order Confirmed!</h3>
+          <p style="color:#7a7065;font-size:0.88rem;line-height:1.7;margin-bottom:24px">Thank you for your order. A confirmation has been sent to your email. Your wellness journey continues! 🌿</p>
+          <button class="btn btn-fill" style="padding:12px 32px;border-radius:100px" onclick="closeCart()">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box" style="max-width:900px;padding:0;border-radius:24px;overflow:hidden">
+    <div style="background:var(--forest);padding:28px 36px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Admin Dashboard</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.8rem">NeuroNexus Control Panel</h2>
+      </div>
+      <button onclick="closeAdmin()" style="background:rgba(255,255,255,0.1);border:none;color:#fff;padding:8px 16px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif">Close ×</button>
+    </div>
+    <div style="display:grid;grid-template-columns:200px 1fr;height:500px">
+      <div style="background:#1a2e10;padding:24px 0">
+        <div class="admin-nav-item active" onclick="showAdminTab('overview',this)" style="padding:14px 24px;cursor:pointer;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);border-right:3px solid var(--gold);background:rgba(212,168,67,0.08)">📊 Overview</div>
+        <div class="admin-nav-item" onclick="showAdminTab('inventory',this)" style="padding:14px 24px;cursor:pointer;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);transition:.2s">📦 Inventory</div>
+        <div class="admin-nav-item" onclick="showAdminTab('orders',this)" style="padding:14px 24px;cursor:pointer;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);transition:.2s">🧾 Orders & Invoicing</div>
+        <div class="admin-nav-item" onclick="showAdminTab('products',this)" style="padding:14px 24px;cursor:pointer;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);transition:.2s">🖼️ Edit Products</div>
+        <div class="admin-nav-item" onclick="showAdminTab('blog',this)" style="padding:14px 24px;cursor:pointer;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);transition:.2s">✍️ Edit Blog</div>
+        <div class="admin-nav-item" onclick="showAdminTab('events',this)" style="padding:14px 24px;cursor:pointer;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.5);transition:.2s">📅 Events</div>
+      </div>
+      <div style="padding:30px;overflow-y:auto">
+        <!-- OVERVIEW TAB -->
+        <div id="tab-overview">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin-bottom:24px">Dashboard Overview</h3>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px">
+            <div style="background:var(--linen);border-radius:14px;padding:20px;text-align:center"><div style="font-size:1.8rem;font-family:'Cormorant Garamond',serif;color:var(--forest);font-weight:600">KSh 84,200</div><div style="font-size:0.72rem;color:#7a7065;margin-top:4px;letter-spacing:0.08em;text-transform:uppercase">Monthly Revenue</div></div>
+            <div style="background:var(--linen);border-radius:14px;padding:20px;text-align:center"><div style="font-size:1.8rem;font-family:'Cormorant Garamond',serif;color:var(--sage);font-weight:600">43</div><div style="font-size:0.72rem;color:#7a7065;margin-top:4px;letter-spacing:0.08em;text-transform:uppercase">Orders This Month</div></div>
+            <div style="background:var(--linen);border-radius:14px;padding:20px;text-align:center"><div style="font-size:1.8rem;font-family:'Cormorant Garamond',serif;color:var(--earth);font-weight:600">128</div><div style="font-size:0.72rem;color:#7a7065;margin-top:4px;letter-spacing:0.08em;text-transform:uppercase">Active Customers</div></div>
+            <div style="background:var(--linen);border-radius:14px;padding:20px;text-align:center"><div style="font-size:1.8rem;font-family:'Cormorant Garamond',serif;color:#c0392b;font-weight:600">5</div><div style="font-size:0.72rem;color:#7a7065;margin-top:4px;letter-spacing:0.08em;text-transform:uppercase">Low Stock Items</div></div>
+          </div>
+          <div style="background:var(--linen);border-radius:14px;padding:20px">
+            <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--forest);margin-bottom:16px">Recent Orders</h4>
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem">
+              <thead><tr style="border-bottom:2px solid #e0d8cc"><th style="text-align:left;padding:8px;color:#7a7065">Order #</th><th style="text-align:left;padding:8px;color:#7a7065">Customer</th><th style="text-align:left;padding:8px;color:#7a7065">Amount</th><th style="text-align:left;padding:8px;color:#7a7065">Status</th><th style="text-align:left;padding:8px;color:#7a7065">Payment</th></tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #e0d8cc"><td style="padding:10px 8px">#NN-0043</td><td>Grace Wanjiku</td><td>KSh 2,800</td><td><span style="background:#d4edda;color:#155724;padding:3px 10px;border-radius:100px;font-size:0.68rem">Completed</span></td><td>M-Pesa</td></tr>
+                <tr style="border-bottom:1px solid #e0d8cc"><td style="padding:10px 8px">#NN-0042</td><td>James Ochieng</td><td>KSh 1,450</td><td><span style="background:#fff3cd;color:#856404;padding:3px 10px;border-radius:100px;font-size:0.68rem">Processing</span></td><td>Card</td></tr>
+                <tr style="border-bottom:1px solid #e0d8cc"><td style="padding:10px 8px">#NN-0041</td><td>Amina Hassan</td><td>KSh 3,650</td><td><span style="background:#d4edda;color:#155724;padding:3px 10px;border-radius:100px;font-size:0.68rem">Completed</span></td><td>M-Pesa</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- INVENTORY TAB -->
+        <div id="tab-inventory" style="display:none">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin-bottom:24px">Inventory Management</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem">
+            <thead><tr style="border-bottom:2px solid #e0d8cc;background:var(--linen)"><th style="text-align:left;padding:12px;color:#7a7065">Product</th><th style="padding:12px;color:#7a7065">SKU</th><th style="padding:12px;color:#7a7065">Stock</th><th style="padding:12px;color:#7a7065">Price</th><th style="padding:12px;color:#7a7065">Status</th></tr></thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
+        <!-- ORDERS TAB -->
+        <div id="tab-orders" style="display:none">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin-bottom:24px">Orders & Invoicing</h3>
+          <div style="display:flex;gap:12px;margin-bottom:20px">
+            <button onclick="generateInvoice()" style="background:var(--forest);color:#fff;border:none;padding:10px 20px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.08em">📄 Generate Invoice</button>
+            <button style="background:var(--linen);color:var(--charcoal);border:none;padding:10px 20px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.08em">📥 Export CSV</button>
+          </div>
+          <div id="invoiceArea"></div>
+        </div>
+        <!-- EDIT PRODUCTS TAB -->
+        <div id="tab-products" style="display:none">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin-bottom:24px">Edit Products & Images</h3>
+          <div id="adminProductList" style="display:flex;flex-direction:column;gap:16px"></div>
+        </div>
+        <!-- EDIT BLOG TAB -->
+        <div id="tab-blog" style="display:none">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin-bottom:24px">Edit Blog Posts</h3>
+          <div id="adminBlogList" style="display:flex;flex-direction:column;gap:16px"></div>
+        </div>
+        <!-- EVENTS TAB -->
+        <div id="tab-events" style="display:none">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest);margin-bottom:24px">Manage Events</h3>
+          <button style="background:var(--sage);color:#fff;border:none;padding:10px 24px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif;font-size:0.8rem;margin-bottom:20px">+ Add New Event</button>
+          <div style="background:var(--linen);border-radius:14px;padding:20px;font-size:0.85rem;color:#7a7065">3 upcoming events · 12 past events · 45 total registrations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN BUTTON -->
+<button class="admin-link" onclick="openAdmin()">⚙️ Admin</button>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box" style="max-width:900px;padding:40px;position:relative;max-height:88vh;overflow-y:auto">
+    <button onclick="closeProduct()" style="position:absolute;top:16px;right:16px;background:var(--linen);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;z-index:10">×</button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<!-- BLOG POST MODAL -->
+<div class="modal-overlay" id="blogModal">
+  <div class="modal-box" style="max-width:760px;padding:0;position:relative;max-height:88vh;overflow-y:auto;border-radius:20px">
+    <button onclick="closeBlog()" style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.9);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;z-index:10">×</button>
+    <div id="blogModalContent"></div>
+  </div>
+</div>
+
+<!-- EVENT REGISTER MODAL -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal-box" style="max-width:520px;padding:40px;position:relative">
+    <button onclick="closeEvent()" style="position:absolute;top:16px;right:16px;background:var(--linen);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem">×</button>
+    <div id="eventModalContent"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const products = [
+  { id:1, name:"Verdant Life Green Juice", category:"juice", price:650, emoji:"🥬", badge:"Bestseller", desc:"Cold-pressed kale, spinach, cucumber, ginger & lemon. Packed with chlorophyll, enzymes & alkalizing minerals.", sku:"JCE-001", stock:45,
+    benefits:[
+      { icon:"🌿", title:"Deep Cellular Detox", text:"Chlorophyll in kale & spinach binds to toxins and heavy metals, helping the liver flush them safely. Research shows chlorophyll-rich greens support Phase II liver detoxification enzymes." },
+      { icon:"🔥", title:"Powerful Anti-Inflammatory", text:"Ginger contains gingerols and shogaols — compounds clinically proven to suppress inflammatory cytokines (IL-6, TNF-α), reducing chronic inflammation that underlies most modern diseases." },
+      { icon:"🦠", title:"Gut Microbiome Healing", text:"Prebiotic fibers in cucumber and leafy greens feed Lactobacillus and Bifidobacterium colonies. A thriving microbiome improves nutrient absorption, immunity, and mood via the gut-brain axis." },
+      { icon:"⚡", title:"Alkalizing Energy Boost", text:"Lemon juice shifts the body toward an alkaline pH despite its acidity. Alkaline environments reduce fatigue, improve oxygen delivery to cells, and are linked to reduced cancer risk." }
+    ]
+  },
+  { id:2, name:"Golden Sunrise Juice", category:"juice", price:600, emoji:"🌅", badge:"New", desc:"Turmeric, carrot, orange & black pepper. Powerful anti-inflammatory with curcumin bioavailability.", sku:"JCE-002", stock:30,
+    benefits:[
+      { icon:"🧠", title:"Brain Inflammation Reduction", text:"Curcumin (turmeric's active compound) crosses the blood-brain barrier, reducing neuroinflammation linked to depression, anxiety, and cognitive decline. Studies show it rivals some antidepressants." },
+      { icon:"🛡️", title:"Antioxidant Shield", text:"Carrots are rich in beta-carotene (vitamin A precursor) — a potent antioxidant that neutralizes free radicals, protecting DNA, skin, and eye health at the cellular level." },
+      { icon:"💊", title:"900× Better Curcumin Absorption", text:"Black pepper's piperine increases curcumin bioavailability by up to 2,000%. This pairing, used in Ayurvedic medicine for centuries, ensures your body actually absorbs the turmeric's healing power." },
+      { icon:"🍊", title:"Vitamin C Immune Fortress", text:"Orange provides a full day's vitamin C, stimulating white blood cell production and collagen synthesis. Vitamin C also regenerates vitamin E, creating a synergistic antioxidant cycle." }
+    ]
+  },
+  { id:3, name:"Ruby Beet Revival", category:"juice", price:620, emoji:"🍇", badge:"", desc:"Cold-pressed beetroot, apple, ginger & citrus. Supports nitric oxide production for brain and heart health.", sku:"JCE-003", stock:25,
+    benefits:[
+      { icon:"🫀", title:"Heart & Vascular Health", text:"Beetroot nitrates convert to nitric oxide in the body, relaxing blood vessel walls and lowering blood pressure. Clinical trials show a 4–10 mmHg reduction in systolic BP within hours." },
+      { icon:"🧠", title:"Brain Blood Flow & Cognition", text:"Increased nitric oxide from beets improves cerebral blood flow to the frontal lobe — the brain region responsible for focus, decision-making, and working memory. Proven in dementia research." },
+      { icon:"⚡", title:"Athletic Endurance & Energy", text:"Studies show beet juice improves oxygen efficiency in muscles by 16%, extending endurance and reducing perceived exertion. Used by elite athletes for performance optimization." },
+      { icon:"🧬", title:"DNA Protection & Detox", text:"Betalains (beet's red pigment) are among nature's most powerful antioxidants, protecting DNA from oxidative damage and supporting liver detoxification pathways alongside the apple's malic acid." }
+    ]
+  },
+  { id:4, name:"Gut Fizz Ginger Lemon", category:"soda", price:380, emoji:"🫧", badge:"Bestseller", desc:"Prebiotic soda with live cultures, ginger, and lemon. Supports gut microbiome and reduces bloating naturally.", sku:"SOD-001", stock:80,
+    benefits:[
+      { icon:"🦠", title:"Live Probiotic Cultures", text:"Contains Lactobacillus acidophilus and Bifidobacterium longum — two of the most researched probiotic strains. They colonize the gut lining, crowd out pathogens, and produce short-chain fatty acids (SCFAs)." },
+      { icon:"🌱", title:"Prebiotic Inulin Fiber", text:"Inulin fiber acts as food for beneficial gut bacteria, selectively feeding good microbes while starving harmful ones. Studies show inulin supplementation increases Bifidobacterium counts by 10-fold." },
+      { icon:"🤢", title:"Bloating & Nausea Relief", text:"Ginger's gingerols accelerate gastric emptying and reduce nausea-related signals to the brain. Clinically effective for IBS, morning sickness, and post-meal bloating without side effects." },
+      { icon:"🧠", title:"Serotonin Production Support", text:"95% of serotonin is made in the gut. By nourishing the gut microbiome, this soda supports the enteroendocrine cells that produce serotonin — directly impacting mood, anxiety, and sleep cycles." }
+    ]
+  },
+  { id:5, name:"Hibiscus Bloom Soda", category:"soda", price:380, emoji:"🌺", badge:"", desc:"Hibiscus flower prebiotic soda with inulin fiber. Antioxidant-rich and blood pressure supportive.", sku:"SOD-002", stock:60,
+    benefits:[
+      { icon:"❤️", title:"Blood Pressure Reduction", text:"Multiple clinical trials confirm hibiscus tea lowers systolic blood pressure by 7–10 mmHg in hypertensive individuals — comparable to some pharmaceutical antihypertensives, without the side effects." },
+      { icon:"🔬", title:"Anthocyanin Antioxidants", text:"Hibiscus contains anthocyanins — the same powerful antioxidants in blueberries — at higher concentrations. These compounds protect LDL cholesterol from oxidation, reducing cardiovascular disease risk." },
+      { icon:"🌿", title:"Gut Prebiotic Fiber", text:"Inulin fiber feeds Akkermansia muciniphila — a beneficial gut bacterium linked to reduced obesity, improved gut barrier integrity, and decreased systemic inflammation in breakthrough research." },
+      { icon:"🍵", title:"Zero Sugar Refreshment", text:"Sweetened with organic stevia — a plant-based sweetener with no impact on blood sugar or insulin. Safe for diabetics, those on ketogenic diets, and anyone avoiding the damaging effects of refined sugar." }
+    ]
+  },
+  { id:6, name:"Chamomile Calm Tea", category:"tea", price:450, emoji:"🌼", badge:"", desc:"Organic chamomile with lavender and passionflower. Promotes GABA activity for stress relief and deep sleep.", sku:"TEA-001", stock:55,
+    benefits:[
+      { icon:"😴", title:"Deep Sleep Induction", text:"Chamomile's apigenin binds directly to GABA-A receptors in the brain — the same pathway targeted by sleep medications — without the addiction risk. Clinical trials confirm improved sleep onset and quality." },
+      { icon:"😌", title:"Cortisol & Anxiety Reduction", text:"Lavender's linalool reduces cortisol (stress hormone) levels and activates the parasympathetic nervous system. Studies show inhaling and consuming lavender reduces anxiety as effectively as lorazepam." },
+      { icon:"🫀", title:"Gut-Calming Anti-Spasmodic", text:"Chamomile relaxes smooth muscle in the intestinal wall, relieving IBS cramping, gastritis, and intestinal spasms. Its anti-inflammatory action also soothes the gut lining affected by stress." },
+      { icon:"🌙", title:"Biblical Rest Alignment", text:"\"He grants sleep to those he loves\" (Psalm 127:2). This blend supports the divinely designed restorative process of sleep — when the body heals, growth hormone is released, and memories are consolidated." }
+    ]
+  },
+  { id:7, name:"Holy Basil Adaptogen Tea", category:"tea", price:520, emoji:"🌿", badge:"Faith Pick", desc:"Tulsi (holy basil) is the herb of life in Ayurveda and scripture. Adaptogenic, anti-cortisol, and anti-microbial.", sku:"TEA-002", stock:40,
+    benefits:[
+      { icon:"⚖️", title:"Adaptogenic Stress Balancing", text:"Holy basil is a true adaptogen — it modulates the HPA axis (hypothalamus-pituitary-adrenal), normalizing cortisol whether levels are too high or too low. This dual action makes it uniquely powerful for stress resilience." },
+      { icon:"🧫", title:"Powerful Antimicrobial Action", text:"Eugenol and rosmarinic acid in tulsi have demonstrated activity against E. coli, Staphylococcus aureus, and even antibiotic-resistant MRSA in laboratory studies. Nature's antibiotic, as scripture suggested." },
+      { icon:"🩸", title:"Blood Sugar Regulation", text:"Clinical trials in Type 2 diabetics show holy basil reduces fasting blood glucose by 17.6% and post-meal glucose by 7.3%. It improves insulin sensitivity through multiple mechanisms including pancreatic beta-cell protection." },
+      { icon:"📖", title:"Mentioned in Scripture", text:"Basil appears throughout ancient sacred texts as a purifying, healing herb. Its Hebrew name relates to \"sovereignty\" — reflecting its role as a premier medicinal plant in God's original pharmacy of nature." }
+    ]
+  },
+  { id:8, name:"Hyssop Purify Tea", category:"tea", price:480, emoji:"🌱", badge:"Biblical", desc:"Hyssop was used for purification in scripture. Modern science confirms its antimicrobial, expectorant properties.", sku:"TEA-003", stock:35,
+    benefits:[
+      { icon:"📖", title:"Directly Mentioned in Scripture", text:"\"Purge me with hyssop, and I shall be clean\" (Psalm 51:7). Hyssop was used in 12 biblical purification rituals. Science now reveals why — it contains pinocamphone and isopinocamphone with proven antibacterial power." },
+      { icon:"🫁", title:"Respiratory & Lung Cleansing", text:"Hyssop's volatile oils are expectorant — they loosen mucus and support the clearance of respiratory passages. Used traditionally for bronchitis, coughs, and congestion, now validated by phytotherapy research." },
+      { icon:"🧬", title:"Gut Microbiome Rebalancing", text:"Hyssop's tannins and flavonoids inhibit harmful gut bacteria including H. pylori (linked to stomach ulcers) while preserving beneficial flora — a true selective antimicrobial action confirmed in vitro." },
+      { icon:"🛡️", title:"Immune System Activation", text:"Hyssop stimulates innate immune responses by increasing macrophage activity and natural killer (NK) cell production. Its rosmarinic acid also reduces the inflammatory cascade that drives autoimmune conditions." }
+    ]
+  },
+  { id:9, name:"Almond Seed Bars", category:"snack", price:220, emoji:"🍫", badge:"GF", desc:"Gluten-free almond, date and seed bars. No refined sugar, no preservatives. Fiber-rich and satiating.", sku:"SNK-001", stock:90,
+    benefits:[
+      { icon:"🌾", title:"100% Gluten-Free & Gut-Safe", text:"Made without wheat, barley, or rye. Gluten triggers intestinal permeability (leaky gut) in sensitive individuals, allowing toxins to enter the bloodstream. These bars let you snack safely without gut inflammation." },
+      { icon:"💪", title:"Sustained Protein & Satiety", text:"Almonds provide 6g of protein per serving with a low glycemic index — preventing blood sugar spikes and the energy crashes that follow. The healthy fats and protein signal leptin (fullness hormone) effectively." },
+      { icon:"🦠", title:"Prebiotic Fiber for Gut Health", text:"Dates contain soluble fiber (pectin) that feeds Bifidobacterium in the colon, while almond skins are rich in resistant starch — a powerful prebiotic that increases butyrate production for gut lining integrity." },
+      { icon:"🍬", title:"Zero Refined Sugar", text:"Sweetened only by dates — nature's whole-food sugar that comes packaged with fiber, minerals, and antioxidants. Unlike refined sugar, this prevents insulin spikes and the inflammatory cascade they trigger." }
+    ]
+  },
+  { id:10, name:"Spiced Chickpea Crunch", category:"snack", price:180, emoji:"🫘", badge:"", desc:"Roasted chickpeas with turmeric, cumin and black pepper. High-protein, prebiotic fiber-rich snack.", sku:"SNK-002", stock:75,
+    benefits:[
+      { icon:"🌿", title:"Prebiotic Fiber Powerhouse", text:"Chickpeas contain galacto-oligosaccharides (GOS) — one of the most effective prebiotics for feeding Bifidobacterium and Lactobacillus. Research shows chickpea consumption increases microbiome diversity significantly." },
+      { icon:"💪", title:"Plant-Based Complete Protein", text:"Chickpeas provide all essential amino acids when paired with seeds. At 15g protein per 100g, they support muscle repair, neurotransmitter production (dopamine, serotonin need amino acid precursors), and satiety." },
+      { icon:"🔥", title:"Anti-Inflammatory Spice Blend", text:"Turmeric and black pepper together reduce CRP (C-reactive protein) — the primary inflammation marker. Cumin aids digestive enzyme activity and bile production, improving fat digestion and reducing gas." },
+      { icon:"🩸", title:"Blood Sugar & Insulin Stability", text:"Chickpeas have a glycemic index of just 28 — far lower than most snacks. Their resistant starch slows glucose absorption, improving insulin sensitivity over time and reducing type 2 diabetes risk by up to 35%." }
+    ]
+  },
+  { id:11, name:"Sacred Seeds Mix", category:"seeds", price:350, emoji:"🌻", badge:"Power Blend", desc:"Chia, flaxseed, hemp, pumpkin & sunflower. Omega-3 powerhouse. Feeds gut bacteria and supports the brain.", sku:"SED-001", stock:50,
+    benefits:[
+      { icon:"🧠", title:"Omega-3 DHA for Brain Structure", text:"Flaxseed and chia are the richest plant sources of ALA omega-3, which converts to DHA — the primary structural fat of the brain (60% of brain fat is DHA). Deficiency is linked to depression and cognitive decline." },
+      { icon:"🦠", title:"Microbiome Diversity Boost", text:"The diverse fibers across these 5 seeds (soluble, insoluble, mucilaginous) feed different microbial species, dramatically increasing gut diversity — the single strongest predictor of long-term health in microbiome research." },
+      { icon:"💊", title:"Magnesium & Zinc Richness", text:"Pumpkin seeds contain the highest plant-source zinc (immune function, testosterone, wound healing) and magnesium (involved in 300+ enzymatic reactions, sleep, muscle relaxation, and blood pressure regulation)." },
+      { icon:"📖", title:"\"I give you every seed-bearing plant\" Gen 1:29", text:"This verse is the original nutritional guidance. Science confirms seeds contain the most complete nutritional packages in nature — designed to sustain both the new plant and all life that consumes them." }
+    ]
+  },
+  { id:12, name:"Brain Nut Blend", category:"seeds", price:480, emoji:"🥜", badge:"Brain Boost", desc:"Walnuts, Brazil nuts, macadamia & almonds. Nature's ultimate cognitive support blend.", sku:"SED-002", stock:42,
+    benefits:[
+      { icon:"🧠", title:"Walnut DHA & Neuroprotection", text:"Walnuts have the highest ALA omega-3 of any nut and are uniquely shaped like the brain (a design sign many theologians note). Polyphenols in walnuts reduce oxidative stress in brain tissue and improve memory scores in clinical trials." },
+      { icon:"⚡", title:"Selenium for Thyroid & Brain", text:"Just 2 Brazil nuts provide a full day's selenium — a trace mineral critical for thyroid hormone conversion (T4→T3), glutathione peroxidase activity, and DNA repair. Low selenium is strongly associated with depression." },
+      { icon:"🎯", title:"Macadamia for Myelin Repair", text:"Macadamias contain palmitoleic acid — a rare omega-7 fat that supports myelin sheath repair (the insulation around nerve fibers). Damaged myelin underlies MS, cognitive decline, and slowed neural transmission." },
+      { icon:"💡", title:"Vitamin E for Brain Longevity", text:"Almonds provide 37% of daily vitamin E — the brain's primary fat-soluble antioxidant. Longitudinal studies show high vitamin E intake reduces Alzheimer's risk by 67% and slows age-related cognitive decline significantly." }
+    ]
+  },
+  { id:13, name:"Neem & Shea Body Butter", category:"bodycare", price:850, emoji:"🧴", badge:"", desc:"Raw shea butter infused with neem, frankincense & myrrh. Deep moisture, anti-bacterial, skin renewal.", sku:"BODY-001", stock:30,
+    benefits:[
+      { icon:"💧", title:"Deep 72-Hour Skin Hydration", text:"Unrefined shea butter's fatty acid profile (stearic + oleic acids) mimics the skin's natural sebum, penetrating all three skin layers. Clinical studies show it provides 72 hours of hydration — far exceeding synthetic moisturizers." },
+      { icon:"🌿", title:"Neem Antibacterial & Acne Control", text:"Neem's nimbidin and nimbin compounds inhibit Propionibacterium acnes (the bacterium causing acne) as effectively as benzoyl peroxide in comparative studies — without drying or irritating the skin barrier." },
+      { icon:"📖", title:"Frankincense & Myrrh — Biblical Healing", text:"Frankincense (Boswellia) and myrrh were used medicinally throughout the Bible and ancient Middle East. Science confirms boswellic acids reduce skin inflammation, while myrrh's terpenoids accelerate wound healing and cell regeneration." },
+      { icon:"🔄", title:"Cellular Renewal & Anti-Aging", text:"Shea's triterpene compounds (lupeol, butyrospermol) stimulate collagen synthesis and inhibit collagenase — the enzyme that breaks down skin collagen. Studies show 6 weeks of use measurably reduces fine lines and skin roughness." }
+    ]
+  },
+  { id:14, name:"Cedar & Olive Oil Soap", category:"bodycare", price:380, emoji:"🫒", badge:"Biblical", desc:"Cold-process soap with olive oil, cedarwood and hyssop. The Bible's original cleansing recipe, modernised.", sku:"BODY-002", stock:60,
+    benefits:[
+      { icon:"🫒", title:"Olive Oil — Skin's Perfect Cleanser", text:"Olive oil's squalene mirrors human skin's natural lipids, cleansing without stripping the acid mantle (skin's protective pH barrier). It's the oldest recorded skin care ingredient — referenced throughout ancient scripture and history." },
+      { icon:"🌲", title:"Cedarwood Antimicrobial Protection", text:"Cedarwood oil's cedrol and thujopsene have potent antifungal and antibacterial activity, protecting against ringworm, athlete's foot, and skin infections. It also repels insects naturally — a benefit the ancient Israelites knew well." },
+      { icon:"⚖️", title:"pH-Balanced Microbiome Preservation", text:"Unlike commercial soaps with harsh sulfates (SLS/SLES), this cold-process soap preserves the skin's natural pH (4.5–5.5) and the diverse microbiome that protects it from pathogens, eczema, and inflammatory conditions." },
+      { icon:"📖", title:"Hyssop — The Original Purifier", text:"Hyssop features in Exodus, Leviticus, Numbers, and Psalms as God's chosen purifying herb. Its essential oil contains camphor and α-pinene — confirmed anti-inflammatory and antimicrobial compounds in modern phytochemistry." }
+    ]
+  },
+];
+
+const blogFull = [
+  { id:1, title:"The Gut-Brain Axis: What Scripture Told Us First", tag:"Gut Health", emoji:"🧬", date:"March 15, 2026", author:"Dr. Miriam Njoroge", readTime:"8 min read",
+    content:`<p>For centuries, physicians and theologians alike noted that the gut and the mind are mysteriously connected. People speak of "gut feelings," of having "butterflies in the stomach" when anxious, and of losing appetite when grief-stricken. But it is only in the last two decades that modern neuroscience has begun to formally map what scripture and ancient wisdom implicitly understood for millennia.</p>
+    <h3>What the Bible Said</h3>
+    <p>The Hebrew word for "compassion" — <em>rachamim</em> — derives from <em>rechem</em>, meaning "womb" or "gut." Throughout the Old Testament, strong emotions are consistently described as arising from the bowels. In Philippians 1:8, Paul writes of yearning with "the bowels of Jesus Christ" — a visceral, gut-felt love. This isn't poetic metaphor; it reflects an intuitive understanding that our deepest emotional states are felt in the gut.</p>
+    <h3>The Science Today</h3>
+    <p>The enteric nervous system — your "second brain" — contains over 500 million neurons lining the gastrointestinal tract. These communicate bidirectionally with the brain via the vagus nerve, carrying signals about gut microbiome status, inflammation, and nutrient availability directly to the limbic system (emotion center) and prefrontal cortex (decision-making). <strong>95% of the body's serotonin is produced in the gut</strong>, not the brain. The microbiome directly influences dopamine, GABA, and norepinephrine production.</p>
+    <h3>The Practical Implication</h3>
+    <p>What you eat doesn't just fuel your body — it programs your brain chemistry. A diet of processed foods disrupts gut bacteria, reduces serotonin production, and creates neuroinflammation that manifests as anxiety, depression, and cognitive fog. The biblical dietary principles — whole foods, seeds, herbs, legumes, clean meats — create the exact microbiome conditions needed for optimal brain function. This is NeuroNexus Wellness's entire foundation.</p>`
+  },
+  { id:2, title:"Daniel's Diet: A Modern Nutritional Analysis", tag:"Biblical Nutrition", emoji:"📖", date:"March 8, 2026", author:"Pastor & Nutritionist James Kariuki", readTime:"7 min read",
+    content:`<p>In Daniel 1, the prophet Daniel refuses King Nebuchadnezzar's royal food and wine, requesting only vegetables (pulses/legumes) and water for ten days. At the end, Daniel and his companions appear <em>healthier and better nourished</em> than the young men who ate the royal food. This was not luck — it was biology.</p>
+    <h3>What Daniel Actually Ate</h3>
+    <p>The Hebrew word <em>zeroa</em> (often translated "vegetables") refers to pulse crops — lentils, chickpeas, beans. These are among the most microbiome-supportive foods known to science. Rich in prebiotic fiber (GOS, resistant starch), plant protein, polyphenols, and minerals, they feed Bifidobacterium and Lactobacillus species that produce anti-inflammatory short-chain fatty acids.</p>
+    <h3>Why He Looked Better in 10 Days</h3>
+    <p>Modern research on plant-based dietary interventions consistently shows measurable improvements in metabolic biomarkers within 10–14 days: reduced CRP (inflammation), improved lipid profiles, better glucose control, and increased gut microbiome diversity. The royal diet — rich in refined fats, meats, and wine — would have promoted dysbiosis, glycemic variability, and systemic inflammation. The contrast at day ten was therefore scientifically predictable.</p>
+    <h3>Your Daniel Challenge</h3>
+    <p>A 10-day Daniel Fast using NeuroNexus products — our seed blends, herbal teas, chickpea snacks, and prebiotic sodas — replicates the core principles of Daniel's dietary choice. Try it and observe what happens to your energy, clarity, and digestion.</p>`
+  },
+  { id:3, title:"Hyssop, Frankincense & Myrrh: Herbs God Prescribed", tag:"Herbal Medicine", emoji:"🌿", date:"Feb 28, 2026", author:"NeuroNexus Research Team", readTime:"9 min read",
+    content:`<p>Three of the most medicinally significant herbs in human history appear prominently in scripture — not as decorative details, but as active therapeutic agents used in purification, healing, and worship. Modern phytotherapy has now validated what ancient practitioners knew experientially: these plants carry extraordinary biochemical power.</p>
+    <h3>Hyssop — The Purifier (Psalm 51:7)</h3>
+    <p>Hyssop (Hyssopus officinalis) was used in 12 documented purification rituals in the Torah. Its essential oil contains pinocamphone, isopinocamphone, and β-pinene — compounds with confirmed antibacterial activity against E. coli, Staphylococcus, and Streptococcus. Its expectorant properties are used in modern European herbal medicine for respiratory infections, and its flavonoids show antiviral activity against influenza and herpes viruses in vitro.</p>
+    <h3>Frankincense — The Healer (Matthew 2:11)</h3>
+    <p>Boswellia sacra (frankincense) resin contains boswellic acids — potent inhibitors of 5-LOX (5-lipoxygenase), the enzyme driving inflammatory leukotrienes. Clinical trials show Boswellia extracts reduce symptoms of rheumatoid arthritis, osteoarthritis, inflammatory bowel disease, and asthma. Remarkably, it also crosses the blood-brain barrier, reducing neuroinflammation and showing promise in glioblastoma (brain tumour) research.</p>
+    <h3>Myrrh — The Regenerator (Mark 15:23)</h3>
+    <p>Commiphora myrrha (myrrh) contains sesquiterpenes that accelerate fibroblast migration — the cells responsible for wound healing and collagen synthesis. It demonstrates antimicrobial activity, anti-parasitic properties (notably against Fasciola hepatica), and analgesic effects. Ancient Egyptians used it for embalming — a testament to its preservative, antimicrobial power. It appears in NeuroNexus's Neem & Shea Body Butter for exactly these skin-regenerative properties.</p>`
+  },
+  { id:4, title:"Why 95% of Your Serotonin Lives in Your Gut", tag:"Brain Health", emoji:"🧠", date:"Feb 20, 2026", author:"Dr. Faith Achieng, Neuroscientist", readTime:"6 min read",
+    content:`<p>When people struggle with depression or anxiety, they're often told their brain has a "serotonin deficiency." But here is the fact that changes everything: <strong>95% of your body's serotonin is produced in your gut, not your brain.</strong> The enterochromaffin cells lining your intestinal wall manufacture serotonin in direct response to your gut microbiome composition.</p>
+    <h3>How Gut Bacteria Make You Happy</h3>
+    <p>Specific gut bacteria — particularly Lactobacillus rhamnosus, Bifidobacterium longum, and certain Clostridia species — produce short-chain fatty acids (SCFAs) like butyrate that stimulate enterochromaffin cells to release serotonin. This gut-derived serotonin regulates bowel movement, but also signals the vagus nerve, which carries it to the brain's limbic system, influencing mood, anxiety, and stress responses.</p>
+    <h3>The Diet-Mood Connection</h3>
+    <p>A landmark 2017 SMILES trial showed that dietary intervention (Mediterranean-style, whole-food diet) produced a 32% greater reduction in depression scores than social support alone. The mechanism: feeding a diverse gut microbiome with prebiotic fiber, fermented foods, and polyphenols directly increases serotonin precursor availability and reduces the gut inflammation that suppresses serotonin production.</p>
+    <h3>Biblical Foods That Feed Your Mood</h3>
+    <p>Seeds (tryptophan-rich — serotonin's amino acid precursor), legumes (prebiotic fiber for serotonin-producing bacteria), fermented foods (live cultures), and herbs (polyphenols that protect gut lining) are all central to biblical dietary guidance. This is not coincidence. The original design of the human body was perfectly matched to the foods God provided.</p>`
+  },
+  { id:5, title:"Fasting for Brain Health: Jesus, Paul & Neuroscience Agree", tag:"Fasting & Faith", emoji:"✨", date:"Feb 10, 2026", author:"Pastor David Mwangi & Dr. Ruth Kamau", readTime:"10 min read",
+    content:`<p>Fasting is one of the most consistent practices across scripture — Jesus fasted 40 days (Matthew 4:2), Moses fasted twice for 40 days (Deuteronomy 9:18), Daniel fasted for 21 days (Daniel 10:3), and Paul fasted regularly (2 Corinthians 11:27). But beyond its spiritual significance, modern neuroscience has discovered that intermittent fasting triggers some of the most powerful healing and enhancement mechanisms in the human brain.</p>
+    <h3>Autophagy: God's Cellular Cleaning System</h3>
+    <p>After approximately 16–18 hours without food, the body activates autophagy — a process where cells dismantle and recycle damaged proteins, malfunctioning organelles, and cellular debris. In the brain, autophagy clears tau tangles and amyloid plaques associated with Alzheimer's, and removes damaged mitochondria that generate oxidative stress. Yoshinori Ohsumi won the 2016 Nobel Prize in Medicine for discovering this process — built into creation from the beginning.</p>
+    <h3>BDNF: The Brain's Growth Hormone</h3>
+    <p>Fasting significantly increases Brain-Derived Neurotrophic Factor (BDNF) — the protein that stimulates the growth of new neurons (neurogenesis), strengthens synaptic connections, and protects existing neurons from degeneration. Low BDNF is found in depression, anxiety, PTSD, and neurodegenerative disease. Fasting is one of the most powerful natural ways to raise BDNF levels.</p>
+    <h3>How to Fast Wisely</h3>
+    <p>NeuroNexus recommends breaking fasts with our cold-pressed juices (minerals and enzymes first), followed by herbal teas and seed-based foods. This mirrors the pattern of Daniel's approach — measured, intentional, and nutrient-rich when eating. The goal is not deprivation but metabolic reset, spiritual alignment, and cellular renewal.</p>`
+  },
+  { id:6, title:"Seeds as Superfoods: Genesis 1:29 Was Right All Along", tag:"Nutrition Science", emoji:"🌱", date:"Feb 1, 2026", author:"NeuroNexus Nutrition Team", readTime:"7 min read",
+    content:`<p>"Then God said, 'I give you every seed-bearing plant on the face of the whole earth and every tree that has fruit with seed in it. They will be yours for food.'" — Genesis 1:29. This is the first dietary instruction in scripture, and it points directly to seeds as humanity's foundational food. Modern nutritional science has proven this to be perhaps the most nutrient-dense food category on earth.</p>
+    <h3>Why Seeds Are Nutritionally Perfect</h3>
+    <p>A seed contains everything needed to create an entire plant. That means it is packed with: complete proteins (all essential amino acids), essential fatty acids (omega-3, omega-6, omega-9), fat-soluble vitamins (E, K), B vitamins, minerals (zinc, magnesium, selenium, iron, calcium), antioxidants, and prebiotic fiber. No other food category offers this complete nutritional package in such a small, bioavailable form.</p>
+    <h3>Chia Seeds: The Ancient Endurance Food</h3>
+    <p>Chia (used by Aztec warriors) contains 5g of omega-3 ALA per tablespoon, more calcium than milk per gram, and forms a gel in water that slows glucose absorption — providing sustained energy without blood sugar spikes. Their mucilaginous fiber is one of the best foods for Akkermansia muciniphila — the gut bacterium most strongly associated with metabolic health.</p>
+    <h3>Flaxseed: Hormonal Balance & Brain Protection</h3>
+    <p>Flaxseed contains lignans — phytoestrogens that modulate estrogen metabolism, reducing breast cancer risk in clinical studies. Its ALA converts to EPA and DHA (brain fats) and its fiber reduces LDL cholesterol by 10–15% in consistent use. It is the richest plant source of ALA omega-3 on earth — a direct brain food.</p>`
+  }
+];
+
+  { id:1, title:"The Gut-Brain Axis: What Scripture Told Us First", tag:"Gut Health", emoji:"🧬", date:"March 15, 2026", excerpt:"Modern neuroscience is only beginning to map the intricate connection between gut and brain — a relationship that ancient biblical texts described in surprising detail millennia ago." },
+  { id:2, title:"Daniel's Diet: A Modern Nutritional Analysis", tag:"Biblical Nutrition", emoji:"📖", date:"March 8, 2026", excerpt:"Daniel's ten-day vegetable and water fast is now validated by modern nutrition science. Here's what actually happened in his body — and how you can replicate the benefits today." },
+  { id:3, title:"Hyssop, Frankincense & Myrrh: Herbs God Prescribed", tag:"Herbal Medicine", emoji:"🌿", date:"Feb 28, 2026", excerpt:"Three of the most medicinally potent herbs mentioned in scripture have been extensively studied. The results confirm what the Bible knew: these plants carry extraordinary healing power." },
+  { id:4, title:"Why 95% of Your Serotonin Lives in Your Gut", tag:"Brain Health", emoji:"🧠", date:"Feb 20, 2026", excerpt:"The shocking truth about where your 'happiness hormone' originates — and how the food choices outlined in Leviticus and Deuteronomy directly protect your brain chemistry." },
+  { id:5, title:"Fasting for Brain Health: Jesus, Paul & Neuroscience Agree", tag:"Fasting & Faith", emoji:"✨", date:"Feb 10, 2026", excerpt:"Biblical fasting triggers autophagy, neuroplasticity and BDNF production. What ancient spiritual practice and cutting-edge neurology now agree on." },
+  { id:6, title:"Seeds as Superfoods: Genesis 1:29 Was Right All Along", tag:"Nutrition Science", emoji:"🌱", date:"Feb 1, 2026", excerpt:"God gave us seeds for food. Science confirms chia, flaxseed, hemp and pumpkin seeds contain some of the most bioavailable nutrients on earth. Here's the breakdown." },
+];
+
+let cart = [];
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter) {
+  filter = filter || 'all';
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(function(p){ return p.category === filter; });
+  grid.innerHTML = filtered.map(function(p){ return `
+    <div class="product-card" onclick="openProduct(${p.id})" style="cursor:pointer">
+      ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+      <div class="product-img-placeholder" style="background:${getCatColor(p.category)}">${p.emoji}</div>
+      <div class="product-body">
+        <div class="product-category">${getCatLabel(p.category)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div style="margin:14px 0 8px;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage);font-weight:600">Key Benefits</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+          ${p.benefits.map(function(b){ return `
+            <div style="display:flex;align-items:flex-start;gap:10px;background:rgba(107,124,78,0.07);border-radius:10px;padding:10px 12px">
+              <span style="font-size:1rem;flex-shrink:0;margin-top:1px">${b.icon}</span>
+              <div>
+                <div style="font-size:0.78rem;font-weight:600;color:var(--forest);margin-bottom:2px">${b.title}</div>
+                <div style="font-size:0.74rem;color:#7a7065;line-height:1.55">${b.text}</div>
+              </div>
+            </div>
+          `;}).join('')}
+        </div>
+        <div class="product-footer">
+          <div class="product-price">KSh ${p.price.toLocaleString()}</div>
+          <button class="add-cart" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `;}).join('');
+}
+
+function openProduct(id) {
+  var p = products.filter(function(x){ return x.id===id; })[0];
+  if(!p) return;
+  var colors = ['var(--sage)','var(--gold)','var(--earth)','var(--forest)'];
+  document.getElementById('productModalContent').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start">
+      <div>
+        <div style="height:260px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;background:${getCatColor(p.category)};margin-bottom:16px">${p.emoji}</div>
+        ${p.badge ? '<div style="display:inline-block;background:var(--gold);color:var(--forest);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:100px;font-weight:600;margin-bottom:12px">'+p.badge+'</div>' : ''}
+        <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:6px">${getCatLabel(p.category)}</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--forest);margin-bottom:10px;line-height:1.2">${p.name}</h2>
+        <p style="font-size:0.86rem;color:#6b6256;line-height:1.75;margin-bottom:20px">${p.desc}</p>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--earth);font-weight:600;margin-bottom:20px">KSh ${p.price.toLocaleString()}</div>
+        <button onclick="addToCart(${p.id});closeProduct()" style="width:100%;background:var(--forest);color:#fff;border:none;padding:14px;border-radius:100px;font-family:'Jost',sans-serif;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer">🛒 Add to Cart</button>
+      </div>
+      <div>
+        <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:16px">Detailed Health Benefits</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          ${p.benefits.map(function(b,i){ return `
+            <div style="background:var(--linen);border-radius:14px;padding:18px;border-left:3px solid ${colors[i%4]}">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+                <span style="font-size:1.3rem">${b.icon}</span>
+                <div style="font-weight:600;font-size:0.88rem;color:var(--forest)">${b.title}</div>
+              </div>
+              <p style="font-size:0.81rem;color:#6b6256;line-height:1.7">${b.text}</p>
+            </div>
+          `;}).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('productModal').classList.add('open');
+}
+function closeProduct(){ document.getElementById('productModal').classList.remove('open'); }
+
+function getCatColor(cat) {
+  const colors = { juice:'linear-gradient(135deg,#d4edda,#b8deb8)', soda:'linear-gradient(135deg,#d1ecf1,#b8d9e8)', tea:'linear-gradient(135deg,#fff3cd,#f5deb3)', snack:'linear-gradient(135deg,#fde8d4,#f5c9a3)', seeds:'linear-gradient(135deg,#f0e6d0,#e8d5b0)', bodycare:'linear-gradient(135deg,#fce4ec,#f8bbcf)' };
+  return colors[cat] || '#f5f5f5';
+}
+function getCatLabel(cat) {
+  const labels = { juice:'Cold-Press Juice', soda:'Prebiotic Soda', tea:'Herbal Tea', snack:'GF Snack', seeds:'Seeds & Nuts', bodycare:'Body Care' };
+  return labels[cat] || cat;
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn && btn.classList) btn.classList.add('active');
+  renderProducts(cat);
+  var shopEl = document.getElementById('shop');
+  if(shopEl) shopEl.scrollIntoView({behavior:'smooth'});
+}
+
+// ── RENDER BLOG ──
+function renderBlog() {
+  const grid = document.getElementById('blogGrid');
+  grid.innerHTML = blogPosts.map(function(post){ return `
+    <div class="blog-card" onclick="openBlog(${post.id})" style="cursor:pointer;text-decoration:none;color:inherit;display:block">
+      <div class="blog-card-img-placeholder" style="background:linear-gradient(135deg,var(--linen),#e8dcc8)">${post.emoji}</div>
+      <div class="blog-card-body">
+        <span class="blog-tag">${post.tag}</span>
+        <h3>${post.title}</h3>
+        <p>${post.excerpt}</p>
+        <div class="blog-meta">
+          <span>${post.date}</span>
+          <span class="read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+  `;}).join('');
+}
+
+function openBlog(id) {
+  var full = blogFull.filter(function(b){ return b.id===id; })[0];
+  var preview = blogPosts.filter(function(b){ return b.id===id; })[0];
+  if(!full||!preview) return;
+  document.getElementById('blogModalContent').innerHTML = `
+    <div style="background:linear-gradient(135deg,var(--forest),#1a3012);padding:48px 48px 36px;color:#fff">
+      <div style="font-size:3rem;margin-bottom:16px">${full.emoji}</div>
+      <div style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">${full.tag}</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;line-height:1.25;margin-bottom:16px">${full.title}</h2>
+      <div style="display:flex;gap:20px;font-size:0.78rem;color:rgba(255,255,255,0.6)">
+        <span>✍️ ${full.author}</span>
+        <span>📅 ${full.date}</span>
+        <span>⏱ ${full.readTime}</span>
+      </div>
+    </div>
+    <div style="padding:40px 48px;font-size:0.9rem;color:#4a4036;line-height:1.9">
+      ${full.content.replace(/<h3>/g,'<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:1.4rem;color:var(--forest);margin:28px 0 12px">').replace(/<p>/g,'<p style="margin-bottom:16px">')}
+      <div style="margin-top:36px;padding:24px;background:var(--linen);border-radius:14px;border-left:3px solid var(--gold)">
+        <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Shop Related Products</div>
+        <p style="font-size:0.84rem;color:#6b6256;margin-bottom:14px">Explore our products scientifically aligned with the insights in this article.</p>
+        <button onclick="closeBlog();document.getElementById('shop').scrollIntoView({behavior:'smooth'})" style="background:var(--forest);color:#fff;border:none;padding:10px 24px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.08em">Browse the Store →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('blogModal').classList.add('open');
+}
+function closeBlog(){ document.getElementById('blogModal').classList.remove('open'); }
+
+function openEvent(name, date, type, location, price) {
+  document.getElementById('eventModalContent').innerHTML = `
+    <div style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:8px">${type}</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--forest);margin-bottom:16px;line-height:1.2">${name}</h2>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px;padding:16px;background:var(--linen);border-radius:12px">
+      <div style="display:flex;gap:10px;font-size:0.84rem;color:#6b6256"><span>📅</span><span>${date}</span></div>
+      <div style="display:flex;gap:10px;font-size:0.84rem;color:#6b6256"><span>📍</span><span>${location}</span></div>
+      <div style="display:flex;gap:10px;font-size:0.84rem;color:var(--earth);font-weight:600"><span>💰</span><span>${price} per person</span></div>
+    </div>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+    <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+    <div class="form-group"><label>Phone (WhatsApp)</label><input type="tel" placeholder="0700 000 000"></div>
+    <div class="form-group"><label>How did you hear about us?</label>
+      <select><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>Friend/Family</option><option>Other</option></select>
+    </div>
+    <button onclick="submitEventReg()" style="width:100%;background:var(--forest);color:#fff;border:none;padding:14px;border-radius:100px;font-family:'Jost',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;margin-top:8px">Confirm Registration</button>
+  `;
+  document.getElementById('eventModal').classList.add('open');
+}
+function closeEvent(){ document.getElementById('eventModal').classList.remove('open'); }
+function submitEventReg(){
+  document.getElementById('eventModalContent').innerHTML = `
+    <div style="text-align:center;padding:20px">
+      <div style="font-size:4rem;margin-bottom:16px">🎉</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--forest);margin-bottom:12px">You're Registered!</h3>
+      <p style="color:#7a7065;font-size:0.88rem;line-height:1.7;margin-bottom:24px">We'll send confirmation details to your email and WhatsApp. We look forward to seeing you! 🌿</p>
+      <button onclick="closeEvent()" style="background:var(--sage);color:#fff;border:none;padding:12px 32px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif">Close</button>
+    </div>
+  `;
+}
+
+function smoothNav(e, id) {
+  e.preventDefault();
+  var el = document.getElementById(id);
+  if(el) el.scrollIntoView({ behavior:'smooth' });
+}
+
+// ── CART ──
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if(existing) existing.qty++;
+  else cart.push({...product, qty:1});
+  updateCartCount();
+  openCart();
+}
+
+function updateCartCount() {
+  document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function openCart() {
+  const modal = document.getElementById('cartModal');
+  modal.classList.add('open');
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+  resetCheckout();
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  if(cart.length === 0) {
+    container.innerHTML = '<p style="color:#7a7065;text-align:center;padding:20px">Your cart is empty 🛒</p>';
+    document.getElementById('cartTotal').textContent = 'KSh 0';
+    return;
+  }
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">KSh ${item.price.toLocaleString()} × ${item.qty}</div>
+      </div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--earth)">KSh ${(item.price*item.qty).toLocaleString()}</div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  document.getElementById('cartTotal').textContent = `KSh ${total.toLocaleString()}`;
+}
+
+function startCheckout(method) {
+  document.getElementById('step1').classList.remove('active');
+  if(method==='card') document.getElementById('step2card').classList.add('active');
+  else document.getElementById('step2mpesa').classList.add('active');
+}
+
+function backToCart() {
+  document.getElementById('step2card').classList.remove('active');
+  document.getElementById('step2mpesa').classList.remove('active');
+  document.getElementById('step1').classList.add('active');
+}
+
+function placeOrder() {
+  document.querySelectorAll('.checkout-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('stepSuccess').classList.add('active');
+  cart = [];
+  updateCartCount();
+}
+
+function resetCheckout() {
+  document.querySelectorAll('.checkout-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step1').classList.add('active');
+}
+
+// ── ADMIN ──
+function openAdmin() {
+  document.getElementById('adminModal').classList.add('open');
+  renderAdminProducts();
+  renderAdminBlog();
+  renderInventory();
+}
+
+function closeAdmin() {
+  document.getElementById('adminModal').classList.remove('open');
+}
+
+function showAdminTab(tab, el) {
+  document.querySelectorAll('[id^="tab-"]').forEach(t=>t.style.display='none');
+  document.getElementById('tab-'+tab).style.display='block';
+  document.querySelectorAll('.admin-nav-item').forEach(n=>{
+    n.style.color='rgba(255,255,255,0.5)';
+    n.style.borderRight='none';
+    n.style.background='transparent';
+  });
+  el.style.color='var(--gold)';
+  el.style.borderRight='3px solid var(--gold)';
+  el.style.background='rgba(212,168,67,0.08)';
+}
+
+function renderInventory() {
+  const tbody = document.getElementById('inventoryTable');
+  tbody.innerHTML = products.map(p => `
+    <tr style="border-bottom:1px solid #e0d8cc">
+      <td style="padding:10px 8px;display:flex;align-items:center;gap:8px">${p.emoji} ${p.name}</td>
+      <td style="padding:10px 8px;text-align:center;color:#7a7065">${p.sku}</td>
+      <td style="padding:10px 8px;text-align:center">
+        <input type="number" value="${p.stock}" style="width:70px;padding:4px 8px;border:1.5px solid #e0d8cc;border-radius:8px;text-align:center;font-family:'Jost',sans-serif;font-size:0.82rem" onchange="updateStock(${p.id},this.value)">
+      </td>
+      <td style="padding:10px 8px;text-align:center">KSh ${p.price.toLocaleString()}</td>
+      <td style="padding:10px 8px;text-align:center"><span style="background:${p.stock > 20 ? '#d4edda' : p.stock > 5 ? '#fff3cd' : '#f8d7da'};color:${p.stock > 20 ? '#155724' : p.stock > 5 ? '#856404' : '#721c24'};padding:3px 10px;border-radius:100px;font-size:0.68rem">${p.stock > 20 ? 'In Stock' : p.stock > 5 ? 'Low Stock' : 'Critical'}</span></td>
+    </tr>
+  `).join('');
+}
+
+function updateStock(id, val) {
+  const p = products.find(p=>p.id===id);
+  if(p) p.stock = parseInt(val);
+}
+
+function generateInvoice() {
+  const area = document.getElementById('invoiceArea');
+  area.innerHTML = `
+    <div style="background:var(--linen);border-radius:14px;padding:24px;border:1px solid #e0d8cc">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px">
+        <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--forest)">NeuroNexus Wellness</div><div style="font-size:0.75rem;color:#7a7065">Nairobi, Kenya · info@neuronexuswellness.com</div></div>
+        <div style="text-align:right"><div style="font-size:1.2rem;font-weight:600;color:var(--earth)">INVOICE #NN-0044</div><div style="font-size:0.75rem;color:#7a7065">Date: ${new Date().toLocaleDateString()}</div></div>
+      </div>
+      <div style="border-top:2px solid #e0d8cc;padding-top:16px;font-size:0.82rem;color:#7a7065">Invoice generated successfully. Ready for download.</div>
+      <button style="margin-top:16px;background:var(--sage);color:#fff;border:none;padding:10px 24px;border-radius:100px;cursor:pointer;font-family:'Jost',sans-serif;font-size:0.8rem">📥 Download PDF</button>
+    </div>
+  `;
+}
+
+function renderAdminProducts() {
+  const list = document.getElementById('adminProductList');
+  list.innerHTML = products.map(p => `
+    <div style="background:var(--linen);border-radius:12px;padding:16px;display:flex;align-items:center;gap:16px">
+      <div style="font-size:2.5rem;width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px">${p.emoji}</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:0.88rem;color:var(--charcoal);margin-bottom:2px">${p.name}</div>
+        <div style="font-size:0.75rem;color:#7a7065">KSh ${p.price.toLocaleString()} · ${p.sku}</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <label style="background:var(--sage);color:#fff;padding:8px 14px;border-radius:100px;font-size:0.72rem;cursor:pointer;letter-spacing:0.06em">
+          🖼️ Change Image
+          <input type="file" accept="image/*" style="display:none" onchange="updateProductImage(${p.id},this)">
+        </label>
+        <button style="background:var(--forest);color:#fff;border:none;padding:8px 14px;border-radius:100px;font-size:0.72rem;cursor:pointer;letter-spacing:0.06em">✏️ Edit</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateProductImage(id, input) {
+  if(input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      alert(`Image for product #${id} updated! In production, this would upload to your CDN.`);
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function renderAdminBlog() {
+  const list = document.getElementById('adminBlogList');
+  list.innerHTML = blogPosts.map(post => `
+    <div style="background:var(--linen);border-radius:12px;padding:16px;display:flex;align-items:center;gap:16px">
+      <div style="font-size:2rem;width:54px;height:54px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px">${post.emoji}</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:0.85rem;color:var(--charcoal);margin-bottom:2px;line-height:1.3">${post.title}</div>
+        <div style="font-size:0.72rem;color:#7a7065">${post.tag} · ${post.date}</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <label style="background:var(--sage);color:#fff;padding:7px 12px;border-radius:100px;font-size:0.7rem;cursor:pointer">
+          🖼️ Image
+          <input type="file" accept="image/*" style="display:none">
+        </label>
+        <button style="background:var(--forest);color:#fff;border:none;padding:7px 12px;border-radius:100px;font-size:0.7rem;cursor:pointer">✏️ Edit</button>
+        <button style="background:#c0392b;color:#fff;border:none;padding:7px 12px;border-radius:100px;font-size:0.7rem;cursor:pointer">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showLogin() {
+  const pwd = prompt('Admin Password:');
+  if(pwd === 'admin123') openAdmin();
+  else if(pwd !== null) alert('Incorrect password');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(function(m) {
+  m.addEventListener('click', function(e) {
+    if(e.target === m) {
+      m.classList.remove('open');
+      resetCheckout();
+    }
+  });
+});
+
+// Footer & social link smooth scrolls
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+// Init
+renderProducts();
+renderBlog();
+</script>
+</body>
+</html>
